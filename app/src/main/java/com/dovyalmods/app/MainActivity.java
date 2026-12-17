@@ -51,9 +51,9 @@ public class MainActivity extends Activity {
         header.addView(mark,new LinearLayout.LayoutParams(dp(38),dp(38)));
         TextView brand=text(" DOVYAL",20,INK,true); TextView mods=text("MODS",20,GREEN,true);header.addView(brand);header.addView(mods);
         View spacer=new View(this);header.addView(spacer,new LinearLayout.LayoutParams(0,1,1));
-        TextView download=text("Download",13,Color.WHITE,true);download.setGravity(Gravity.CENTER);download.setPadding(dp(16),0,dp(16),0);download.setBackground(shape(GREEN,dp(8),0));
+        TextView download=text("Install",13,Color.WHITE,true);download.setGravity(Gravity.CENTER);download.setPadding(dp(16),0,dp(16),0);download.setBackground(shape(GREEN,dp(8),0));
         header.addView(download,new LinearLayout.LayoutParams(-2,dp(38)));
-        download.setOnClickListener(v->{if(list!=null&&contentScroll!=null)contentScroll.smoothScrollTo(0,list.getTop());});
+        download.setOnClickListener(v->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/zora34831-kink/dovyalmods/releases/latest/download/DOVYALMODS.apk")));}catch(Exception e){Toast.makeText(this,"Tautan pemasangan tidak dapat dibuka.",Toast.LENGTH_SHORT).show();}});
         shell.addView(header,new LinearLayout.LayoutParams(-1,-2));
         contentScroll=new ScrollView(this);contentScroll.setFillViewport(true);contentScroll.setBackgroundColor(Color.WHITE);
         LinearLayout root=vertical();root.setPadding(dp(18),dp(16),dp(18),dp(24));contentScroll.addView(root);
