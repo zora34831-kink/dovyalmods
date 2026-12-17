@@ -1,1 +1,19 @@
-{"name":"DOVYALMODS","short_name":"DOVYALMODS","start_url":"./","display":"standalone","background_color":"#ffffff","theme_color":"#70b832","description":"Katalog aplikasi dan game Android","icons":[]}
+{
+  "id": "./",
+  "name": "DOVYALMODS",
+  "short_name": "DOVYALMODS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#70b832",
+  "description": "Katalog aplikasi dan game Android.",
+  "icons": [
+    {
+      "src": "icons/dovyalmods.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
