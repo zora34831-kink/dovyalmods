@@ -1,0 +1,1 @@
+window.DOVYALMODS_CATALOG = [];
