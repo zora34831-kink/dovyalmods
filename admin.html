@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#70b832"><title>Kelola katalog — DOVYALMODS</title><link rel="stylesheet" href="admin.css"></head>
+<body><header><a class="brand" href="index.html"><b>D</b>DOVYAL<span>MODS</span></a><a href="index.html">← Kembali ke katalog</a></header>
+<main><section class="intro"><p class="eyebrow">PENGELOLAAN KATALOG</p><h1>Kelola aplikasi & game</h1><p>Tambah, ubah, atau hapus data APK. Setelah selesai, ekspor katalog lalu perbarui berkas <code>catalog.json</code> di repositori agar website dan aplikasi Android memakai data yang sama.</p></section>
+<section class="notice"><b>Catatan penyimpanan</b><p>Perubahan di halaman ini tersimpan di browser perangkat ini. Halaman ini belum terhubung ke server atau login admin, jadi perubahan belum otomatis terlihat oleh pengunjung lain sampai katalog diekspor dan diperbarui di GitHub.</p></section>
+<section class="panel"><div class="panel-head"><h2 id="formTitle">Masukkan APK</h2><button id="resetForm" class="light" type="button">Bersihkan formulir</button></div>
+<form id="appForm"><input type="hidden" id="editId"><div class="fields">
+<label>Nama aplikasi / game<input id="name" required maxlength="80" placeholder="Contoh: DOVYAL Player"></label>
+<label>Kategori<select id="category"><option>Alat</option><option>Fotografi</option><option>Produktivitas</option><option>Hiburan</option><option>Game</option><option>Lainnya</option></select></label>
+<label>Pengembang<input id="developer" placeholder="Nama pengembang"></label><label>Versi<input id="version" required placeholder="1.0.0"></label>
+<label>Ukuran file<input id="size" placeholder="Contoh: 24 MB"></label><label>URL ikon<input id="iconUrl" type="url" placeholder="https://..."></label>
+<label class="wide">URL file APK<input id="downloadUrl" type="url" required placeholder="https://.../aplikasi.apk"></label>
+<label class="wide">Deskripsi<textarea id="description" rows="3" placeholder="Jelaskan fungsi aplikasi..."></textarea></label>
+<label class="wide">URL tangkapan layar (satu URL per baris)<textarea id="screenshots" rows="3" placeholder="https://.../screenshot-1.jpg"></textarea></label>
+<label class="wide">Riwayat versi (satu baris per versi, format: versi | tanggal | catatan)<textarea id="history" rows="3" placeholder="1.0.0 | 17-12-2026 | Rilis awal"></textarea></label>
+<label class="check"><input id="featured" type="checkbox"> Tampilkan sebagai rekomendasi</label>
+</div><div class="form-actions"><button class="primary" type="submit" id="saveButton">Simpan aplikasi</button><button class="light" type="button" id="cancelEdit">Batal edit</button></div></form></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">DATA SAAT INI</p><h2>Daftar aplikasi</h2></div><span id="total">0 item</span></div><div id="items" class="items"></div><div class="exports"><button class="primary" id="export">Ekspor catalog.json</button><label class="light import">Impor catalog.json<input id="importFile" type="file" accept="application/json"></label><button class="danger" id="clear">Hapus semua data lokal</button></div></section>
+</main><script src="admin.js"></script></body></html>
