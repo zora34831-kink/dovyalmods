@@ -10,7 +10,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.*;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -25,6 +24,7 @@ public class MainActivity extends Activity {
     private final ArrayList<JSONObject> catalog=new ArrayList<>();
     private LinearLayout list, chips;
     private EditText search;
+    private ScrollView contentScroll;
     private String category="Semua";
     private final String[] categories={"Semua","Alat","Fotografi","Produktivitas","Hiburan","Game"};
 
@@ -45,15 +45,20 @@ public class MainActivity extends Activity {
     private int dp(float v){return (int)(v*getResources().getDisplayMetrics().density+.5f);}
     private LinearLayout vertical(){LinearLayout l=new LinearLayout(this);l.setOrientation(LinearLayout.VERTICAL);return l;}
     private void buildScreen(){
-        ScrollView scroll=new ScrollView(this); scroll.setFillViewport(true); scroll.setBackgroundColor(Color.WHITE);
-        LinearLayout root=vertical(); root.setPadding(dp(18),dp(16),dp(18),dp(24)); scroll.addView(root);
-        LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout shell=vertical();shell.setBackgroundColor(Color.WHITE);
+        LinearLayout header=new LinearLayout(this);header.setGravity(Gravity.CENTER_VERTICAL);header.setPadding(dp(18),dp(10),dp(18),dp(10));
         TextView mark=text("D",20,Color.WHITE,true);mark.setGravity(Gravity.CENTER);mark.setBackground(shape(GREEN,dp(9),0));
         header.addView(mark,new LinearLayout.LayoutParams(dp(38),dp(38)));
         TextView brand=text(" DOVYAL",20,INK,true); TextView mods=text("MODS",20,GREEN,true);header.addView(brand);header.addView(mods);
-        root.addView(header);
+        View spacer=new View(this);header.addView(spacer,new LinearLayout.LayoutParams(0,1,1));
+        TextView download=text("Download",13,Color.WHITE,true);download.setGravity(Gravity.CENTER);download.setPadding(dp(16),0,dp(16),0);download.setBackground(shape(GREEN,dp(8),0));
+        header.addView(download,new LinearLayout.LayoutParams(-2,dp(38)));
+        download.setOnClickListener(v->{if(list!=null&&contentScroll!=null)contentScroll.smoothScrollTo(0,list.getTop());});
+        shell.addView(header,new LinearLayout.LayoutParams(-1,-2));
+        contentScroll=new ScrollView(this);contentScroll.setFillViewport(true);contentScroll.setBackgroundColor(Color.WHITE);
+        LinearLayout root=vertical();root.setPadding(dp(18),dp(16),dp(18),dp(24));contentScroll.addView(root);
         TextView eyebrow=text("APLIKASI & GAME ANDROID",10,GREEN,true);eyebrow.setLetterSpacing(.12f);
-        LinearLayout.LayoutParams ep=new LinearLayout.LayoutParams(-2,-2);ep.topMargin=dp(34);root.addView(eyebrow,ep);
+        LinearLayout.LayoutParams ep=new LinearLayout.LayoutParams(-2,-2);ep.topMargin=dp(22);root.addView(eyebrow,ep);
         TextView title=text("Temukan aplikasi\nyang kamu butuhkan.",31,INK,true);
         LinearLayout.LayoutParams tp=new LinearLayout.LayoutParams(-1,-2);tp.topMargin=dp(8);root.addView(title,tp);
         TextView subtitle=text("Jelajahi koleksi aplikasi dan game Android.",14,MUTED,false);
@@ -72,7 +77,7 @@ public class MainActivity extends Activity {
         list=vertical();LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.topMargin=dp(12);root.addView(list,lp);
         TextView foot=text("© DOVYALMODS",11,MUTED,false);foot.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams fp=new LinearLayout.LayoutParams(-1,-2);fp.topMargin=dp(28);root.addView(foot,fp);
-        setContentView(scroll);
+        shell.addView(contentScroll,new LinearLayout.LayoutParams(-1,0,1));setContentView(shell);
         search.addTextChangedListener(new android.text.TextWatcher(){public void beforeTextChanged(CharSequence s,int st,int c,int a){}public void onTextChanged(CharSequence s,int st,int before,int count){renderList();}public void afterTextChanged(android.text.Editable e){}});
     }
     private void renderChips(){
@@ -81,7 +86,6 @@ public class MainActivity extends Activity {
             LinearLayout.LayoutParams p=new LinearLayout.LayoutParams(-2,dp(36));p.rightMargin=dp(8);chips.addView(b,p);b.setOnClickListener(v->{category=c;renderChips();renderList();});}
     }
     private void loadCatalog(){
-        Toast.makeText(this,"Memuat katalog...",Toast.LENGTH_SHORT).show();
         new Thread(()->{ArrayList<JSONObject> fresh=new ArrayList<>();String error=null;
             try{HttpURLConnection c=(HttpURLConnection)new URL(CATALOG_URL).openConnection();c.setConnectTimeout(10000);c.setReadTimeout(10000);c.setRequestMethod("GET");
                 java.io.InputStream in=c.getInputStream();java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream();byte[] buf=new byte[4096];int n;while((n=in.read(buf))!=-1)out.write(buf,0,n);c.disconnect();
