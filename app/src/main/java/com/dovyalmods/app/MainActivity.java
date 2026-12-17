@@ -115,6 +115,7 @@ public class MainActivity extends Activity {
         if(o.has("developer"))box.addView(text("Pengembang: "+o.optString("developer"),13,MUTED,false));
         if(o.has("size"))box.addView(text("Ukuran: "+o.optString("size"),13,MUTED,false));
         TextView desc=text(o.optString("description","Belum ada deskripsi."),14,INK,false);desc.setPadding(0,dp(12),0,dp(12));box.addView(desc);
+        JSONArray history=o.optJSONArray("versionHistory");if(history!=null&&history.length()>0){TextView h=text("Riwayat versi",16,INK,true);h.setPadding(0,dp(10),0,dp(6));box.addView(h);for(int i=0;i<history.length();i++){JSONObject v=history.optJSONObject(i);if(v!=null){box.addView(text("Versi "+v.optString("version")+" · "+v.optString("date"),13,GREEN,true));box.addView(text(v.optString("notes"),13,MUTED,false));}}}
         AlertDialog dialog=new AlertDialog.Builder(this).setView(box).setNegativeButton("Tutup",null).setPositiveButton(o.optString("downloadUrl").isEmpty()?"Oke":"Download APK",(d,w)->{
             String url=o.optString("downloadUrl");if(!url.isEmpty())try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(Exception e){Toast.makeText(this,"Tautan unduhan tidak dapat dibuka.",Toast.LENGTH_SHORT).show();}
         }).create();dialog.show();
