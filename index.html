@@ -8,13 +8,13 @@
 <title>DOVYALMODS — Aplikasi & Game Android</title>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#" aria-label="DOVYALMODS beranda"><span class="brand-mark">D</span><span>DOVYAL<span>MODS</span></span></a><nav class="desktop-nav"><a class="active" href="#home">Beranda</a><a href="#apps">Aplikasi</a><a href="#games">Game</a></nav><button class="icon-btn mobile-search" id="mobileSearch" aria-label="Cari">⌕</button></header>
+<header class="topbar"><a class="brand" href="#home" aria-label="DOVYALMODS beranda"><span class="brand-mark">D</span><span>DOVYAL<span>MODS</span></span></a><nav class="desktop-nav"><a class="active" href="#home">Beranda</a><a href="#apps">Aplikasi</a><a href="#games">Game</a></nav><div class="top-actions"><button class="icon-btn mobile-search" id="mobileSearch" aria-label="Cari">⌕</button><a class="top-download" href="#games">Download</a></div></header>
 <main id="home">
 <section class="hero"><div><p class="eyebrow">APLIKASI & GAME ANDROID</p><h1>Temukan aplikasi<br>yang kamu butuhkan.</h1><p class="hero-copy">Jelajahi koleksi aplikasi dan game Android dalam satu tempat.</p><form class="search" id="searchForm"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari aplikasi atau game..." autocomplete="off"><button type="submit">Cari</button></form></div><div class="hero-art" aria-hidden="true"><div class="art-tile tile-one">▦</div><div class="art-tile tile-two">◈</div><div class="art-tile tile-three">✳</div><div class="art-circle"></div></div></section>
 <section class="section" id="apps"><div class="section-head"><div><p class="eyebrow">JELAJAHI</p><h2>Kategori</h2></div></div><div class="categories" id="categories"><button class="category active" data-category="Semua">Semua</button><button class="category" data-category="Alat">Alat</button><button class="category" data-category="Fotografi">Fotografi</button><button class="category" data-category="Produktivitas">Produktivitas</button><button class="category" data-category="Hiburan">Hiburan</button><button class="category" data-category="Game">Game</button></div></section>
-<section class="section" id="games"><div class="section-head"><div><p class="eyebrow">KATALOG</p><h2>Aplikasi & game</h2></div><span class="result-count" id="resultCount"></span></div><div class="app-grid" id="appGrid"></div><div class="empty" id="emptyState">Belum ada aplikasi yang tersedia.</div></section>
+<section class="section" id="games"><div class="section-head"><div><p class="eyebrow">KATALOG UNDUHAN</p><h2>Aplikasi & game</h2></div><span class="result-count" id="resultCount"></span></div><div class="app-grid" id="appGrid"></div><div class="empty" id="emptyState">Belum ada aplikasi yang tersedia.</div></section>
 </main>
-<footer><a class="brand footer-brand" href="#"><span class="brand-mark">D</span><span>DOVYAL<span>MODS</span></span></a><span>© <span id="year"></span> DOVYALMODS</span></footer>
+<footer><a class="brand footer-brand" href="#home"><span class="brand-mark">D</span><span>DOVYAL<span>MODS</span></span></a><span>© <span id="year"></span> DOVYALMODS</span></footer>
 <dialog id="detailDialog"><button class="dialog-close" id="closeDialog" aria-label="Tutup">×</button><div id="detailContent"></div></dialog>
 <script src="catalog.js"></script><script src="app.js" defer></script>
 </body></html>
